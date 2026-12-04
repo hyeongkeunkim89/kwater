@@ -270,39 +270,41 @@ export function AdminNewsPanel({
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold">
                 <tr>
-                  <th className="p-3 text-center">중요</th>
-                  <th className="p-3">소속</th>
+                  <th className="p-3 text-center whitespace-nowrap">중요</th>
+                  <th className="p-3 whitespace-nowrap">소속</th>
                   <th className="p-3">제목</th>
-                  <th className="p-3 text-center">조회수</th>
-                  <th className="p-3 text-center">등록일</th>
-                  <th className="p-3 text-center">작업</th>
+                  <th className="p-3 text-center whitespace-nowrap">조회수</th>
+                  <th className="p-3 text-center whitespace-nowrap">등록일</th>
+                  <th className="p-3 text-center whitespace-nowrap">작업</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 {newsList.map((news) => (
                   <tr key={news.id} className="hover:bg-slate-50/50">
-                    <td className="p-3 text-center text-rose-500 font-bold">{news.isPinned ? "📌" : ""}</td>
-                    <td className="p-3 font-semibold text-slate-500">{news.centerName}</td>
-                    <td className="p-3 font-bold text-slate-800 max-w-[200px] truncate">{news.title}</td>
-                    <td className="p-3 text-center">{news.views}</td>
-                    <td className="p-3 text-center text-slate-400 font-medium">
+                    <td className="p-3 text-center text-rose-500 font-bold whitespace-nowrap">{news.isPinned ? "📌" : ""}</td>
+                    <td className="p-3 font-semibold text-slate-500 whitespace-nowrap">{news.centerName}</td>
+                    <td className="p-3 font-bold text-slate-800 min-w-[200px] break-keep leading-relaxed">{news.title}</td>
+                    <td className="p-3 text-center whitespace-nowrap">{news.views}</td>
+                    <td className="p-3 text-center text-slate-400 font-medium whitespace-nowrap">
                       {new Date(news.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="p-3 text-center space-x-2">
-                      <button
-                        type="button"
-                        onClick={() => openEditForm(news)}
-                        className="rounded border border-slate-200 px-2 py-1 text-xs font-semibold hover:bg-slate-100"
-                      >
-                        수정
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handleDelete(news.id)}
-                        className="rounded border border-rose-200 text-rose-600 px-2 py-1 text-xs font-semibold hover:bg-rose-50"
-                      >
-                        삭제
-                      </button>
+                    <td className="p-3 text-center whitespace-nowrap">
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => openEditForm(news)}
+                          className="rounded border border-slate-200 px-2.5 py-1 text-xs font-semibold hover:bg-slate-100 transition"
+                        >
+                          수정
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleDelete(news.id)}
+                          className="rounded border border-rose-200 text-rose-600 px-2.5 py-1 text-xs font-semibold hover:bg-rose-50 transition"
+                        >
+                          삭제
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
